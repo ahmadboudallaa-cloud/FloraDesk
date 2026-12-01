@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+
+@import "tailwindcss";
+
+@theme {
+  
+  --color-primary: #778A3F;
+  --color-secondary: #FDD001;
+  --color-accent: #49DDE4;
+  --color-background: #F8F8F2;
+  --color-danger: #DC2626;
+  --color-text: #0F172A;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-card: 20px;
+  --radius-button: 12px;
+}
