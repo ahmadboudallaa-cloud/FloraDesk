@@ -137,7 +137,7 @@ const dataMeteo = await axios.get(urlMeteo)
     
 }
 inputVille.addEventListener("input", () => {
-    affichageMeteo()
+    affichageMeteo();
 })
 
 
