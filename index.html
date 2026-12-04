@@ -16,7 +16,7 @@
     class="bg-[var(--color-background)] text-[var(--color-text)] font-[var(--font-sans)] flex flex-col"
   >
     <header
-      class="w-full bg-white/95 border-b border-[var(--color-background)] "
+      class="w-full bg-white/95 border-b border-[var(--color-background)]"
     >
       <nav
         aria-label="Actions principales"
@@ -78,7 +78,6 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-5">
-            <!-- KPI 1 : Nombre de références -->
             <div
               class="bg-[var(--color-background)] border border-[var(--color-primary)] rounded-xl p-4 flex flex-col justify-between"
             >
@@ -120,7 +119,6 @@
               </div>
             </div>
 
-            <!-- KPI 2 : Quantité totale en stock -->
             <div
               class="bg-[var(--color-background)] border border-[var(--color-primary)] rounded-xl p-4 flex flex-col justify-between"
             >
@@ -163,7 +161,6 @@
               </div>
             </div>
 
-            <!-- KPI 3 : Valeur totale du stock (en DH) -->
             <div
               class="bg-[var(--color-background)] border border-[var(--color-primary)] rounded-xl p-4 flex flex-col justify-between"
             >
@@ -206,10 +203,9 @@
           </div>
         </div>
 
-        <!-- COLONNE DROITE (5/12) : Widget Météo Open-Meteo (Accent Bleu ciel #56BCEB) -->
         <aside
           aria-label="Météo et conseil d'arrosage"
-          class="lg:col-span-5 bg-white border border-[var(--color-secondary)] rounded-xl p-5 sm:p-6  flex flex-col justify-between"
+          class="lg:col-span-5 bg-white border border-[var(--color-secondary)] rounded-xl p-5 sm:p-6 flex flex-col justify-between"
         >
           <div class="space-y-3 pb-4 border-b border-[#E2E8F0]">
             <div class="flex items-center justify-between gap-2">
@@ -251,7 +247,7 @@
                 id="btn-refresh-weather"
                 title="Actualiser la météo"
                 aria-label="Actualiser les données météo"
-                class="p-2 rounded-lg bg-[var(--color-background)] hover:bg-[var(--color-secondary)] text-[var(--color-secondary)] border border-[var(--color-secondary)] hover:text-[var(--color-text)]  cursor-pointer"
+                class="p-2 rounded-lg bg-[var(--color-background)] hover:bg-[var(--color-secondary)] text-[var(--color-secondary)] border border-[var(--color-secondary)] hover:text-[var(--color-text)] cursor-pointer"
               >
                 <svg
                   class="w-4 h-4"
@@ -275,7 +271,6 @@
               </button>
             </div>
 
-            <!-- Sélecteur rapide : Nador, Agadir, Rabat, Safi, Berkane -->
             <div
               class="flex flex-wrap items-center gap-1.5"
               role="group"
@@ -284,7 +279,7 @@
               <button
                 type="button"
                 data-city="Nador"
-                class="city-btn px-2.5 py-1 rounded-md text-xs font-medium border  cursor-pointer bg-skybrand-tint text-skybrand-ink border-[var(--color-secondary)] font-semibold"
+                class="city-btn px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer bg-skybrand-tint text-skybrand-ink border-[var(--color-secondary)] font-semibold"
               >
                 Nador
               </button>
@@ -318,7 +313,6 @@
               </button>
             </div>
 
-            <!-- Recherche libre d'une ville -->
             <form id="weather-search-form" class="flex items-center gap-2">
               <label for="weather-custom-city" class="sr-only"
                 >Rechercher une autre ville</label
@@ -327,40 +321,41 @@
                 type="text"
                 id="weather-custom-city"
                 placeholder="Autre ville (ex. Oujda, Fès, Tanger...)"
-                class="flex-1 px-3 py-1.5 rounded-lg bg-[var(--color-background)] border border-[var(--color-secondary)] text-xs text-[var(--color-text)]  "
+                class="flex-1 px-3 py-1.5 rounded-lg bg-[var(--color-background)] border border-[var(--color-secondary)] text-xs text-[var(--color-text)]"
               />
               <button
-              id="btn-search"
-              type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold  hover:bg-[var(--color-secondary)] text-[var(--color-text)] border border-[var(--color-secondary)]  cursor-pointer"
+                id="btn-search"
+                type="button"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-[var(--color-secondary)] text-[var(--color-text)] border border-[var(--color-secondary)] cursor-pointer"
               >
                 Chercher
               </button>
             </form>
           </div>
 
-          <!-- États météo : Chargement / Erreur / Données -->
           <div class="pt-4 flex-1 flex flex-col justify-center">
-            <!-- Loader -->
             <div
               id="weather-loader"
               class="hidden py-6 flex flex-col items-center justify-center gap-2 text-xs font-medium text-[var(--color-text)]"
               role="status"
               aria-live="polite"
             >
-              <svg
-                class="w-5 h-5 text-[var(--color-accent)] animate-spin-smooth"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
+              <div class="relative w-5 h-5 flex items-center justify-center">
+                <div
+                  class="absolute inset-0 border-[3px] border-yellow-100 rounded-full"
+                ></div>
+
+                <div
+                  class="absolute inset-0 border-[3px] border-transparent border-t-[var(--color-secondary)] rounded-full animate-spin"
+                ></div>
+
+                <i class="fa-solid fa-seedling text-3xl text-green-600"></i>
+              </div>
+              <span class="text-[var(--color-secondary)]"
+                >Chargement des relevés météorologiques...</span
               >
-                <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-              </svg>
-              <span>Chargement des relevés météorologiques...</span>
             </div>
 
-            <!-- Message d'erreur clair (try / catch) -->
             <div
               id="weather-error"
               class="hidden p-3.5 rounded-xl bg-sunbrand-tint border border-sunbrand-border text-sunbrand-ink"
@@ -394,7 +389,6 @@
               </div>
             </div>
 
-            <!-- Données météo -->
             <div id="weather-data" class="space-y-3.5">
               <div class="flex items-start justify-between gap-3">
                 <div>
@@ -413,35 +407,30 @@
                     <span
                       id="weather-icone"
                       class="text-xl font-medium text-[var(--color-text)]"
-                      ></span
-                    >
+                    ></span>
                   </div>
                 </div>
 
-                
-                  <div
-                    class="px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]"
+                <div
+                  class="px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]"
+                >
+                  <span class="block text-[10px] text-[#64748B] uppercase"
+                    >Vent</span
                   >
-                    <span class="block text-[10px] text-[#64748B] uppercase"
-                      >Vent</span
-                    >
-                    <span
-                      id="weather-wind"
-                      class="text-xs font-semibold text-[#0F172A]"
-                      >-- km/h</span
-                    >
-                  </div>
-                 
-                
+                  <span
+                    id="weather-wind"
+                    class="text-xs font-semibold text-[#0F172A]"
+                    >-- km/h</span
+                  >
+                </div>
               </div>
 
-              <!-- Conseil d'arrosage -->
               <div
                 id="weather-advice-card"
-                class="p-3 rounded-xl bg-skybrand-tint border border-[var(--color-secondary)] flex items-start gap-2.5"
+                class="p-3 rounded-xl bg-skybrand-tint border border-[var(--color-accent)] flex items-center gap-2.5"
               >
                 <svg
-                  class="w-4 h-4 text-skybrand-ink shrink-0 mt-0.5"
+                  class="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -454,7 +443,7 @@
                 </svg>
                 <p
                   id="weather-advice-text"
-                  class="text-xs text-skybrand-ink font-medium leading-relaxed"
+                  class="text-xs text-[var(--color-accent)] font-medium leading-relaxed"
                 >
                   Calcul du conseil d'arrosage en cours...
                 </p>
@@ -464,7 +453,6 @@
         </aside>
       </section>
 
-      <!-- ==================== SECTION 2 : RECHERCHE, FILTRES & TRI ==================== -->
       <section
         aria-label="Recherche, filtres et tri des plantes"
         class="bg-white border border-[var(--color-accent)] rounded-xl p-4 sm:p-5 shadow-card space-y-4"
@@ -472,7 +460,6 @@
         <div
           class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3"
         >
-          <!-- Recherche instantanée par nom commun ou scientifique -->
           <div class="relative flex-1 max-w-md">
             <label for="search-input" class="sr-only"
               >Rechercher une plante par nom commun ou nom scientifique</label
@@ -502,7 +489,6 @@
             />
           </div>
 
-          <!-- Filtre stock critique & Tri -->
           <div class="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
@@ -538,7 +524,6 @@
           </div>
         </div>
 
-        <!-- Catégories + Compteur -->
         <div
           class="pt-3.5 border-t border-[#E2E8F0] flex items-center justify-between gap-4 overflow-x-auto no-scrollbar"
         >
@@ -553,7 +538,7 @@
               role="tab"
               aria-selected="true"
               data-category="Toutes"
-              class="category-tab px-3 py-1.5 rounded-lg text-xs font-semibold   cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border border-[var(--color-accent)]"
+              class="category-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border border-[var(--color-accent)]"
             >
               Toutes
             </button>
@@ -604,35 +589,45 @@
           </span>
         </div>
       </section>
+      <div
+        id="plants-loader"
+        class="hidden py-16 flex flex-col items-center justify-center"
+      >
+        <div class="relative w-20 h-20 flex items-center justify-center">
+          <div
+            class="absolute inset-0 border-[3px] border-blue-100 rounded-full"
+          ></div>
 
-      <!-- ==================== SECTION 3 : GRILLE D'INVENTAIRE & EMPTY STATE ==================== -->
-      <section aria-label="Liste des plantes en stock">
+          <div
+            class="absolute inset-0 border-[3px] border-transparent border-t-[var(--color-accent)] rounded-full animate-spin"
+          ></div>
+
+          <i class="fa-solid fa-seedling text-3xl text-green-600"></i>
+        </div>
+
+        <h3 class="mt-5 text-sm font-semibold text-gray-700">
+          Préparation de votre espace végétal
+        </h3>
+
+        <p class="text-xs text-gray-400 mt-2">
+          Chargement des plantes en cours...
+        </p>
+      </div>
+      <section id="liste-plante" aria-label="Liste des plantes en stock">
         <div
           id="inventory-grid"
           class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          
-
-  <!-- Carte avec stock normal (quantité > 5) -->
-
-
-  
-
-
-
-
-
-
+        ></div>
+        <div id="btn-voir-tous" class="flex justify-center mt-4">
+          <button
+            id="btn-tous"
+            type="button"
+            class="text-[var(--color-accent)] border border-[var(--color-accent)] py-3 px-2 rounded-lg"
+          >
+            voir tous les cartes ➔
+          </button>
         </div>
-<div id="btn-voir-tous" class="flex justify-center mt-4">
-        <button
-        id="btn-tous"
-        type="button" class="text-[var(--color-accent)] border border-[var(--color-accent)] py-3 px-2 rounded-lg">
-          voir tous les cartes ➔
-        </button>
-</div>
 
-        <!-- Empty State -->
         <div
           id="empty-state"
           class="hidden bg-white border border-[#E2E8F0] rounded-xl py-14 px-6 text-center max-w-md mx-auto my-4 shadow-card"
@@ -674,7 +669,6 @@
       </section>
     </main>
 
-    <!-- ==================== FOOTER ==================== -->
     <footer class="bg-white border-t border-[#E2E8F0] mt-12 py-5">
       <div
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#475569]"
@@ -683,13 +677,10 @@
           <span class="font-bold text-[#0F172A]">FloraDesk</span>
           <span> — Gestion de pépinière & météo agricole</span>
         </div>
-        <span class="font-mono text-[11px]"
-          > Open-Meteo</span
-        >
+        <span class="font-mono text-[11px]"> Open-Meteo</span>
       </div>
     </footer>
 
-    <!-- ==================== MODALE AJOUT / MODIFICATION PLANTE ==================== -->
     <div
       id="plant-modal"
       role="dialog"
@@ -734,10 +725,9 @@
           </button>
         </div>
 
-        <form id="plant-form" novalidate class="p-6 space-y-4">
+        <form id="plant-form"  class="p-6 space-y-4">
           <input type="hidden" id="plant-edit-id" />
 
-          <!-- Nom -->
           <div>
             <label
               for="input-nom"
@@ -760,7 +750,6 @@
             ></p>
           </div>
 
-          <!-- Nom scientifique (optionnel) -->
           <div>
             <label
               for="input-scientifique"
@@ -783,7 +772,6 @@
             ></p>
           </div>
 
-          <!-- Catégorie & Exposition -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
@@ -819,7 +807,6 @@
             </div>
           </div>
 
-          <!-- Quantité & Prix unitaire -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
@@ -870,7 +857,6 @@
             </div>
           </div>
 
-          <!-- URL image (optionnelle) -->
           <div>
             <label
               for="input-image"
@@ -904,7 +890,7 @@
               Annuler
             </button>
             <button
-              type="submit"
+              type="button"
               id="btn-submit-plant"
               class="px-4 py-2 rounded-lg text-xs font-semibold bg-leafbrand hover:bg-[#89B430] text-leafbrand-ink border border-leafbrand-border transition-colors cursor-pointer"
             >
@@ -915,80 +901,7 @@
       </div>
     </div>
 
-    <!-- ==================== MODALE CONFIRMATION DE SUPPRESSION ==================== -->
-    <div
-      id="confirm-delete-modal"
-      role="alertdialog"
-      aria-modal="true"
-      aria-labelledby="confirm-delete-title"
-      aria-describedby="confirm-delete-desc"
-      class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4"
-    >
-      <div
-        class="bg-white border border-[#E2E8F0] rounded-2xl w-full max-w-md p-6 shadow-modal"
-      >
-        <div class="flex items-start gap-3.5">
-          <div
-            class="w-10 h-10 rounded-xl bg-sunbrand-tint text-sunbrand-ink border border-sunbrand-border flex items-center justify-center shrink-0"
-            aria-hidden="true"
-          >
-            <svg
-              class="w-5 h-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M3 6h18" />
-              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-            </svg>
-          </div>
-          <div>
-            <h3
-              id="confirm-delete-title"
-              class="text-base font-bold text-[#0F172A]"
-            >
-              Supprimer cette référence ?
-            </h3>
-            <p
-              id="confirm-delete-desc"
-              class="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed"
-            >
-              Confirmez la suppression de
-              <strong
-                id="delete-target-name"
-                class="text-[#0F172A] font-semibold"
-                >cette plante</strong
-              >
-              de l'inventaire. Cette action est irréversible.
-            </p>
-          </div>
-        </div>
-
-        <div
-          class="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center justify-end gap-2.5"
-        >
-          <button
-            type="button"
-            id="btn-cancel-delete"
-            class="px-4 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0] transition-colors cursor-pointer"
-          >
-            Annuler
-          </button>
-          <button
-            type="button"
-            id="btn-confirm-delete"
-            class="px-4 py-2 rounded-lg text-xs font-semibold bg-sunbrand hover:bg-[#F5DE36] text-sunbrand-ink border border-sunbrand-border transition-colors cursor-pointer"
-          >
-            Supprimer
-          </button>
-        </div>
-      </div>
-    </div>
-
+   
 
     <script type="module" src="/src/js/main.js"></script>
   </body>
