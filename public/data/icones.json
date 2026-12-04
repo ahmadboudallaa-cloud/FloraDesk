@@ -1,30 +1,142 @@
 {
-  "0": { "label": "Ciel dégagé", "icon": "☀️" },
-  "1": { "label": "Plutôt dégagé", "icon": "🌤️" },
-  "2": { "label": "Partiellement nuageux", "icon": "⛅" },
-  "3": { "label": "Couvert", "icon": "☁️" },
-  "45": { "label": "Brouillard", "icon": "🌫️" },
-  "48": { "label": "Brouillard givrant", "icon": "🌫️" },
-  "51": { "label": "Bruine légère", "icon": "🌦️" },
-  "53": { "label": "Bruine", "icon": "🌦️" },
-  "55": { "label": "Bruine forte", "icon": "🌦️" },
-  "56": { "label": "Bruine verglaçante", "icon": "🌧️" },
-  "57": { "label": "Bruine verglaçante", "icon": "🌧️" },
-  "61": { "label": "Pluie légère", "icon": "🌧️" },
-  "63": { "label": "Pluie", "icon": "🌧️" },
-  "65": { "label": "Pluie forte", "icon": "🌧️" },
-  "66": { "label": "Pluie verglaçante", "icon": "🌧️" },
-  "67": { "label": "Pluie verglaçante", "icon": "🌧️" },
-  "71": { "label": "Neige légère", "icon": "🌨️" },
-  "73": { "label": "Neige", "icon": "🌨️" },
-  "75": { "label": "Neige forte", "icon": "❄️" },
-  "77": { "label": "Grains de neige", "icon": "🌨️" },
-  "80": { "label": "Averses légères", "icon": "🌦️" },
-  "81": { "label": "Averses", "icon": "🌧️" },
-  "82": { "label": "Averses violentes", "icon": "⛈️" },
-  "85": { "label": "Averses de neige", "icon": "🌨️" },
-  "86": { "label": "Fortes averses de neige", "icon": "❄️" },
-  "95": { "label": "Orage", "icon": "⛈️" },
-  "96": { "label": "Orage avec grêle", "icon": "⛈️" },
-  "99": { "label": "Orage avec forte grêle", "icon": "⛈️" }
+  "0": {
+    "label": "Ciel dégagé",
+    "icon": "☀️",
+    "conseilArrosage": "Arrosez vos plantes le matin ou en fin de journée pour limiter l'évaporation."
+  },
+  "1": {
+    "label": "Plutôt dégagé",
+    "icon": "🌤️",
+    "conseilArrosage": "Vérifiez l'humidité du sol. Arrosez si la terre est sèche."
+  },
+  "2": {
+    "label": "Partiellement nuageux",
+    "icon": "⛅",
+    "conseilArrosage": "Un arrosage léger peut être nécessaire si le sol commence à sécher."
+  },
+  "3": {
+    "label": "Couvert",
+    "icon": "☁️",
+    "conseilArrosage": "Limitez l'arrosage et vérifiez d'abord l'humidité du sol."
+  },
+  "45": {
+    "label": "Brouillard",
+    "icon": "🌫️",
+    "conseilArrosage": "Évitez l'arrosage si le sol est déjà humide."
+  },
+  "48": {
+    "label": "Brouillard givrant",
+    "icon": "🌫️",
+    "conseilArrosage": "Évitez l'arrosage pendant les périodes de gel."
+  },
+  "51": {
+    "label": "Bruine légère",
+    "icon": "🌦️",
+    "conseilArrosage": "La bruine apporte un peu d'humidité. Vérifiez le sol avant d'arroser."
+  },
+  "53": {
+    "label": "Bruine",
+    "icon": "🌦️",
+    "conseilArrosage": "Réduisez l'arrosage et contrôlez l'humidité de la terre."
+  },
+  "55": {
+    "label": "Bruine forte",
+    "icon": "🌦️",
+    "conseilArrosage": "Évitez l'arrosage supplémentaire si le sol est humide."
+  },
+  "56": {
+    "label": "Bruine verglaçante",
+    "icon": "🌧️",
+    "conseilArrosage": "N'arrosez pas pendant les conditions de gel."
+  },
+  "57": {
+    "label": "Bruine verglaçante",
+    "icon": "🌧️",
+    "conseilArrosage": "N'arrosez pas pendant les conditions de gel."
+  },
+  "61": {
+    "label": "Pluie légère",
+    "icon": "🌧️",
+    "conseilArrosage": "La pluie peut suffire pour les plantes peu gourmandes en eau. Vérifiez le sol."
+  },
+  "63": {
+    "label": "Pluie",
+    "icon": "🌧️",
+    "conseilArrosage": "Suspendez l'arrosage si la pluie humidifie suffisamment le sol."
+  },
+  "65": {
+    "label": "Pluie forte",
+    "icon": "🌧️",
+    "conseilArrosage": "Évitez l'arrosage et vérifiez que l'eau ne stagne pas autour des racines."
+  },
+  "66": {
+    "label": "Pluie verglaçante",
+    "icon": "🌧️",
+    "conseilArrosage": "Évitez l'arrosage pendant les conditions de gel."
+  },
+  "67": {
+    "label": "Pluie verglaçante",
+    "icon": "🌧️",
+    "conseilArrosage": "Évitez l'arrosage pendant les conditions de gel."
+  },
+  "71": {
+    "label": "Neige légère",
+    "icon": "🌨️",
+    "conseilArrosage": "Limitez l'arrosage et protégez les plantes sensibles au froid."
+  },
+  "73": {
+    "label": "Neige",
+    "icon": "🌨️",
+    "conseilArrosage": "Évitez l'arrosage tant que le sol est gelé ou couvert de neige."
+  },
+  "75": {
+    "label": "Neige forte",
+    "icon": "❄️",
+    "conseilArrosage": "Suspendez l'arrosage et protégez les plantes du froid."
+  },
+  "77": {
+    "label": "Grains de neige",
+    "icon": "🌨️",
+    "conseilArrosage": "Surveillez l'humidité du sol et évitez l'arrosage en cas de gel."
+  },
+  "80": {
+    "label": "Averses légères",
+    "icon": "🌦️",
+    "conseilArrosage": "Réduisez l'arrosage et vérifiez si les averses ont suffisamment humidifié le sol."
+  },
+  "81": {
+    "label": "Averses",
+    "icon": "🌧️",
+    "conseilArrosage": "Laissez la pluie hydrater le sol avant de prévoir un nouvel arrosage."
+  },
+  "82": {
+    "label": "Averses violentes",
+    "icon": "⛈️",
+    "conseilArrosage": "Suspendez l'arrosage et vérifiez le drainage pour éviter l'excès d'eau."
+  },
+  "85": {
+    "label": "Averses de neige",
+    "icon": "🌨️",
+    "conseilArrosage": "Évitez l'arrosage et protégez les plantes sensibles au froid."
+  },
+  "86": {
+    "label": "Fortes averses de neige",
+    "icon": "❄️",
+    "conseilArrosage": "Suspendez l'arrosage et protégez les plantes du gel."
+  },
+  "95": {
+    "label": "Orage",
+    "icon": "⛈️",
+    "conseilArrosage": "Évitez l'arrosage pendant l'orage et vérifiez ensuite l'humidité du sol."
+  },
+  "96": {
+    "label": "Orage avec grêle",
+    "icon": "⛈️",
+    "conseilArrosage": "Suspendez l'arrosage et vérifiez l'état des plantes après la grêle."
+  },
+  "99": {
+    "label": "Orage avec forte grêle",
+    "icon": "⛈️",
+    "conseilArrosage": "Suspendez l'arrosage et protégez les plantes contre la grêle."
+  }
 }
