@@ -2,6 +2,7 @@ import axios from "axios";
 const cartes = document.getElementById("inventory-grid");
 const inputVille = document.getElementById("weather-custom-city");
 const btnVille = document.querySelectorAll(".city-btn");
+const btnCategory = document.querySelectorAll(".category-tab")
 const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/
 const regexScientifique = /^[A-Za-zÀ-ÿ\s.]{2,80}$/
 const regexQuantite = /^\d+$/
@@ -60,6 +61,99 @@ function validerFormulaire() {
     }
 
     return formulaireValide
+}
+
+function rechercherPlant() {
+
+    const recherche = document.getElementById('search-input').value.trim().toLowerCase()
+
+    const resultat = plants.filter(e => {
+        return e.name.toLowerCase().includes(recherche)
+    })
+
+    cartes.textContent = ""
+
+    resultat.forEach(e => {
+        creerCarte(
+            e.id,
+            e.image,
+            e.name,
+            e.category,
+            e.exposition,
+            e.scientificName,
+            e.price,
+            e.quantity
+        )
+    })
+          document.getElementById('visible-count').textContent = `${resultat.length} résultat`
+
+}
+
+
+btnCategory.forEach(btn => {
+  btn.addEventListener('click' ,() =>{
+    let result = plants
+ if(btn.dataset.category === "Toutes" ){
+  cartes.textContent = ""
+result.forEach(e => {
+   creerCarte(
+            e.id,
+            e.image,
+            e.name,
+            e.category,
+            e.exposition,
+            e.scientificName,
+            e.price,
+            e.quantity
+        )
+})
+ }else{
+   result = plants.filter(e => {
+  return e.category === btn.dataset.category 
+})
+cartes.textContent = ""
+result.forEach(e => {
+   creerCarte(
+            e.id,
+            e.image,
+            e.name,
+            e.category,
+            e.exposition,
+            e.scientificName,
+            e.price,
+            e.quantity
+        )
+})
+ }
+
+      document.getElementById('visible-count').textContent = `${result.length} résultat`
+document.getElementById("btn-voir-tous").classList.add("hidden");
+  })
+
+})
+
+
+
+function afficheCritique(){
+  const result = plants.filter(e =>{
+    return e.quantity <= 5
+  })
+cartes.textContent = ""
+   result.forEach(e => {
+        creerCarte(
+            e.id,
+            e.image,
+            e.name,
+            e.category,
+            e.exposition,
+            e.scientificName,
+            e.price,
+            e.quantity
+        )
+    })
+      document.getElementById('visible-count').textContent = `${result.length} résultat`
+
+
 }
 
 let idModifier = null;
@@ -178,8 +272,8 @@ async function afficherCarte() {
 
     document.getElementById("empty-state").classList.add("hidden");
     const data = await reponse.json();
-    plants = data.plants.slice(0, 15);
-    plants.forEach((e) => {
+    let plantes = data.plants.slice(0, 15);
+    plantes.forEach((e) => {
       let id = e.id;
       let image = e.image;
       let name = e.name;
@@ -190,12 +284,13 @@ async function afficherCarte() {
       let quant = e.quantity;
 
       creerCarte(id, image, name, categ, expo, scienName, price, quant);
+        document.getElementById('visible-count').textContent = `${plantes.length} résultat`
     });
 
     document.getElementById("btn-tous").addEventListener("click", () => {
       cartes.textContent = "";
-      plants = data.plants;
-      plants.forEach((e) => {
+      plantes = data.plants;
+      plantes.forEach((e) => {
         let id = e.id;
         let image = e.image;
         let name = e.name;
@@ -206,6 +301,8 @@ async function afficherCarte() {
         let quant = e.quantity;
 
         creerCarte(id, image, name, categ, expo, scienName, price, quant);
+            document.getElementById('visible-count').textContent = `${plantes.length} résultat`
+
       });
       document.getElementById("btn-voir-tous").classList.add("hidden");
     });
@@ -284,7 +381,7 @@ async function afficherTotal() {
 }
 
 function ajouterPlant() {
-        if(!validerFormulaire()) return
+  if(!validerFormulaire()) return
 
   const nom = document.getElementById("input-nom").value.trim();
   const scientifique = document
@@ -338,7 +435,7 @@ document.getElementById("btn-search").addEventListener("click", () => {
 
 function modifierCarte(id) {
 
-    if(!validerFormulaire()) return
+   
   const plant = plants.find((e) => e.id == id);
 
   idModifier = id;
@@ -454,6 +551,10 @@ btnVille.forEach((btn) => {
 inputVille.addEventListener("input", resetBoutonsVille);
 
 function supprimerPlante(id) {
+const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?")
+
+    if (!confirmation) return
+
   plants = plants.filter((plant) => plant.id != id);
 
   cartes.querySelector(`[data-id="${id}"]`).remove();
@@ -477,3 +578,53 @@ document.getElementById('plant-modal').classList.add('hidden')
 document.getElementById("btn-close-plant-modal").addEventListener("click" , () => {
 document.getElementById('plant-modal').classList.add('hidden')
 })
+document.getElementById('search-input').addEventListener('input', rechercherPlant)
+document.getElementById('toggle-critical-filter').addEventListener('click',afficheCritique)
+// document.getElementById('sort-select').addEventListener('change', trierPlants)
+// function trierPlants(resultat) {
+
+//     const choix = document.getElementById('sort-select').value
+
+//     let resultat = [...plants]
+
+//     switch (choix) {
+
+//         case "name-asc":
+//             resultat.sort((a, b) => a.name.localeCompare(b.name))
+//             break
+
+//         case "name-desc":
+//             resultat.sort((a, b) => b.name.localeCompare(a.name))
+//             break
+
+//         case "price-asc":
+//             resultat.sort((a, b) => a.price - b.price)
+//             break
+
+//         case "price-desc":
+//             resultat.sort((a, b) => b.price - a.price)
+//             break
+
+//         case "qty-asc":
+//             resultat.sort((a, b) => a.quantity - b.quantity)
+//             break
+//              case "qty-desc":
+//             resultat.sort((a, b) => b.quantity - a.quantity)
+//             break
+//     }
+
+//     cartes.textContent = ""
+
+//     resultat.forEach(e => {
+//         creerCarte(
+//             e.id,
+//             e.image,
+//             e.name,
+//             e.category,
+//             e.exposition,
+//             e.scientificName,
+//             e.price,
+//             e.quantity
+//         )
+//     })
+// }
