@@ -59,9 +59,11 @@ function validerFormulaire() {
     } else {
         document.getElementById('err-image').classList.add('hidden')
     }
+    
 
     return formulaireValide
 }
+
 
 function rechercherPlant() {
 
@@ -106,11 +108,18 @@ result.forEach(e => {
             e.price,
             e.quantity
         )
+        resetBoutonsCtegory()
+
+        btn.className = "category-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border border-[var(--color-accent)]"
+
 })
  }else{
    result = plants.filter(e => {
   return e.category === btn.dataset.category 
 })
+resetBoutonsCtegory()
+btn.className = "category-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border border-[var(--color-accent)]"
+
 cartes.textContent = ""
 result.forEach(e => {
    creerCarte(
@@ -175,7 +184,7 @@ function carteLoading(){
 function creerCarte(id, image, name, categ, expo, scienName, price, quant) {
   const article = document.createElement("article");
   article.className =
-    "carte-plant group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-[#97C33A] hover:shadow-md";
+    "carte-plant group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md";
   article.dataset.id = id;
   const divImg = document.createElement("div");
   divImg.className =
@@ -183,7 +192,7 @@ function creerCarte(id, image, name, categ, expo, scienName, price, quant) {
 
   const img = document.createElement("img");
   img.className =
-    "h-full w-full object-cover transition duration-300 group-hover:scale-105";
+    "h-full w-full object-cover transition duration-300 ";
   img.src = image;
   img.alt = name;
   img.id = `image-${id}`;
@@ -194,12 +203,12 @@ function creerCarte(id, image, name, categ, expo, scienName, price, quant) {
   divFils1.className = "flex flex-wrap gap-1.5";
   const category = document.createElement("span");
   category.className =
-    "rounded-full bg-[#97C33A]/25 px-2.5 py-0.5 text-xs font-semibold text-[#1E3A0A]";
+    "rounded-full bg-[--color-primary]/25 px-2.5 py-0.5 text-xs font-semibold text-[var(--color-text)]";
   category.textContent = categ;
   category.id = `category-${id}`;
   const exposition = document.createElement("span");
   exposition.className =
-    "rounded-full bg-[#56BCEB]/25 px-2.5 py-0.5 text-xs font-semibold text-sky-950";
+    "rounded-full bg-[var(--color-accent)]/25 px-2.5 py-0.5 text-xs font-semibold ";
   exposition.textContent = expo;
   exposition.id = `exposition-${id}`;
 
@@ -218,7 +227,7 @@ function creerCarte(id, image, name, categ, expo, scienName, price, quant) {
 
   const divFils3 = document.createElement("div");
   divFils3.className =
-    "mt-auto flex items-center justify-between border-t border-slate-100 pt-3 tabular-nums";
+    "mt-auto flex items-center justify-between border-t border-slate-100 pt-3 ";
   const prix = document.createElement("span");
   prix.className = "text-base font-bold text-slate-900";
   prix.textContent = `${price} DH `;
@@ -273,6 +282,8 @@ async function afficherCarte() {
     document.getElementById("empty-state").classList.add("hidden");
     const data = await reponse.json();
     let plantes = data.plants.slice(0, 15);
+    plants = data.plants;
+calculerTotal();
     plantes.forEach((e) => {
       let id = e.id;
       let image = e.image;
@@ -289,8 +300,9 @@ async function afficherCarte() {
 
     document.getElementById("btn-tous").addEventListener("click", () => {
       cartes.textContent = "";
-      plantes = data.plants;
-      plantes.forEach((e) => {
+      plants = data.plants;
+      calculerTotal()
+      plants.forEach((e) => {
         let id = e.id;
         let image = e.image;
         let name = e.name;
@@ -301,7 +313,7 @@ async function afficherCarte() {
         let quant = e.quantity;
 
         creerCarte(id, image, name, categ, expo, scienName, price, quant);
-            document.getElementById('visible-count').textContent = `${plantes.length} résultat`
+            document.getElementById('visible-count').textContent = `${plants.length} résultat`
 
       });
       document.getElementById("btn-voir-tous").classList.add("hidden");
@@ -316,9 +328,11 @@ async function afficherCarte() {
 }
 
 async function affichageMeteo(ville) {
+  document.getElementById("weather-error").classList.add("hidden");
+
   meteoLoading() 
   try {
-     const geoCode = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1`;
+     const geoCode = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&countryCode=MA`;
 await new Promise(resolve => setTimeout(resolve, 1000));
     const dataGeo = await axios.get(geoCode);
     const [langLat] = dataGeo.data.results;
@@ -340,45 +354,39 @@ await new Promise(resolve => setTimeout(resolve, 1000));
       WEATHER_CODES[infoMeteo.weather_code].icon;
     document.getElementById("weather-advice-text").textContent =
       WEATHER_CODES[infoMeteo.weather_code].conseilArrosage;
-  } catch (error) {
-    document.getElementById("weather-error").classList.remove("hidden");
-    document.getElementById("weather-data").classList.add("hidden");
-  }finally{
-    document.getElementById('weather-loader').classList.add('hidden')
-    document.getElementById('weather-data').classList.remove('hidden')
-  }
+    document.getElementById("weather-data").classList.remove("hidden");
+
+
+    } catch (error) {
+        document.getElementById("weather-error").classList.remove("hidden");
+        document.getElementById("weather-data").classList.add("hidden");
+
+        console.log(error);
+
+    } finally {
+        document.getElementById("weather-loader").classList.add("hidden");
+    }
+}
+function calculerTotal() {
+
+    const totalQuantite = plants.reduce((acc, e) => {
+        return acc + Number(e.quantity)
+    }, 0)
+
+    document.getElementById('kpi-total-qty').textContent = totalQuantite
+
+
+    const totalValeur = plants.reduce((acc, e) => {
+        return acc + (Number(e.quantity) * Number(e.price))
+    }, 0)
+const critique = plants.filter(e => e.quantity <= 5)
+    document.getElementById('kpi-total-value').textContent = `${totalValeur} DH`
+
+document.getElementById('kpi-critical-text').textContent = `${critique.length} Stock Critique`
+    document.getElementById('kpi-references').textContent = plants.length
+     document.getElementById('visible-count').textContent = `${plants.length} résultat`
 }
 
-async function afficherTotal() {
-  try {
-    const reponse = await fetch("/data/plants.json");
-    const data = await reponse.json();
-    plants = data.plants;
-
-    const valaurStock = plants.reduce((acc, plant) => {
-      return acc + plant.quantity * plant.price;
-    }, 0);
-    document.getElementById("kpi-total-value").textContent =
-      `${valaurStock} DH`;
-
-    const quantiteTotal = plants.reduce((acc, plant) => {
-      return acc + plant.quantity;
-    }, 0);
-    document.getElementById("kpi-total-qty").textContent = quantiteTotal;
-
-    const nbrReference = plants.length;
-    document.getElementById("kpi-references").textContent = nbrReference;
-
-    const critique = plants.filter((e) => {
-      return e.quantity <= 5;
-    }).length;
-    document.getElementById("kpi-critical-text").textContent =
-      `${critique} stock critique`;
-  } catch (error) {
-    document.getElementById("kpi-total-qty").textContent = "aucun";
-    document.getElementById("kpi-total-qty").textContent = "aucun";
-  }
-}
 
 function ajouterPlant() {
   if(!validerFormulaire()) return
@@ -414,7 +422,7 @@ function ajouterPlant() {
     nouvellePlante.price,
     nouvellePlante.quantity,
   );
-
+calculerTotal()
   document.getElementById("plant-modal").classList.add("hidden");
   document.getElementById("plant-form").reset();
 }
@@ -459,14 +467,13 @@ cartes.addEventListener("click", (e) => {
 });
 
 function enregitrerModif() {
+  if (!validerFormulaire()) return
   const plant = plants.find((e) => e.id == idModifier);
 
   if (!plant) return;
 
   plant.name = document.getElementById("input-nom").value.trim();
-  plant.scientificName = document
-    .getElementById("input-scientifique")
-    .value.trim();
+  plant.scientificName = document.getElementById("input-scientifique").value.trim();
   plant.category = document.getElementById("input-categorie").value.trim();
   plant.exposition = document.getElementById("input-exposition").value.trim();
   plant.quantity = Number(document.getElementById("input-quantite").value);
@@ -512,14 +519,20 @@ function enregitrerModif() {
   document.getElementById("plant-form").reset();
 
   idModifier = null;
+  calculerTotal()
 }
 
-afficherTotal();
+
 afficherCarte();
 function resetBoutonsVille() {
   btnVille.forEach((btn) => {
     btn.className =
       "city-btn px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-[#F1F5F9] hover:text-[#0F172A]";
+  });
+}
+function resetBoutonsCtegory() {
+  btnCategory.forEach((btn) => {
+    btn.className = "category-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] border border-[#E2E8F0]";
   });
 }
 
@@ -558,6 +571,7 @@ const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?")
   plants = plants.filter((plant) => plant.id != id);
 
   cartes.querySelector(`[data-id="${id}"]`).remove();
+  calculerTotal()
 }
 
 cartes.addEventListener("click", (e) => {
@@ -580,51 +594,110 @@ document.getElementById('plant-modal').classList.add('hidden')
 })
 document.getElementById('search-input').addEventListener('input', rechercherPlant)
 document.getElementById('toggle-critical-filter').addEventListener('click',afficheCritique)
-// document.getElementById('sort-select').addEventListener('change', trierPlants)
-// function trierPlants(resultat) {
 
-//     const choix = document.getElementById('sort-select').value
+document.getElementById('sort-select').addEventListener('change', trierPlants)
 
-//     let resultat = [...plants]
+function trierPlants() {
 
-//     switch (choix) {
+    const choix = document.getElementById('sort-select').value
 
-//         case "name-asc":
-//             resultat.sort((a, b) => a.name.localeCompare(b.name))
-//             break
+    let resultat = [...plants]
 
-//         case "name-desc":
-//             resultat.sort((a, b) => b.name.localeCompare(a.name))
-//             break
+    switch (choix) {
 
-//         case "price-asc":
-//             resultat.sort((a, b) => a.price - b.price)
-//             break
+        case "name-asc":
+            resultat.sort((a, b) => a.name.localeCompare(b.name))
+            break
 
-//         case "price-desc":
-//             resultat.sort((a, b) => b.price - a.price)
-//             break
+        case "name-desc":
+            resultat.sort((a, b) => b.name.localeCompare(a.name))
+            break
 
-//         case "qty-asc":
-//             resultat.sort((a, b) => a.quantity - b.quantity)
-//             break
-//              case "qty-desc":
-//             resultat.sort((a, b) => b.quantity - a.quantity)
-//             break
-//     }
+        case "price-asc":
+            resultat.sort((a, b) => a.price - b.price)
+            break
 
-//     cartes.textContent = ""
+        case "price-desc":
+            resultat.sort((a, b) => b.price - a.price)
+            break
 
-//     resultat.forEach(e => {
-//         creerCarte(
-//             e.id,
-//             e.image,
-//             e.name,
-//             e.category,
-//             e.exposition,
-//             e.scientificName,
-//             e.price,
-//             e.quantity
-//         )
-//     })
-// }
+        case "qty-asc":
+            resultat.sort((a, b) => a.quantity - b.quantity)
+            break
+
+        case "qty-desc":
+            resultat.sort((a, b) => b.quantity - a.quantity)
+            break
+    }
+
+    cartes.textContent = ""
+
+    resultat.forEach(e => {
+        creerCarte(
+            e.id,
+            e.image,
+            e.name,
+            e.category,
+            e.exposition,
+            e.scientificName,
+            e.price,
+            e.quantity
+        )
+    })
+}
+
+
+document.getElementById('input-nom').addEventListener('input', () => {
+    const nom = document.getElementById('input-nom').value.trim()
+
+    if (!regexNom.test(nom)) {
+        document.getElementById('err-nom').textContent = "Le nom doit contenir entre 2 et 50 caractères."
+        document.getElementById('err-nom').classList.remove('hidden')
+    } else {
+        document.getElementById('err-nom').classList.add('hidden')
+    }
+})
+
+document.getElementById('input-scientifique').addEventListener('input', () => {
+    const scientifique = document.getElementById('input-scientifique').value.trim()
+
+    if (scientifique !== "" && !regexScientifique.test(scientifique)) {
+        document.getElementById('err-scientifique').textContent = "Nom scientifique invalide."
+        document.getElementById('err-scientifique').classList.remove('hidden')
+    } else {
+        document.getElementById('err-scientifique').classList.add('hidden')
+    }
+})
+
+document.getElementById('input-quantite').addEventListener('input', () => {
+    const quantite = document.getElementById('input-quantite').value.trim()
+
+    if (!regexQuantite.test(quantite)) {
+        document.getElementById('err-quantite').textContent = "La quantité doit être un nombre entier positif."
+        document.getElementById('err-quantite').classList.remove('hidden')
+    } else {
+        document.getElementById('err-quantite').classList.add('hidden')
+    }
+})
+
+document.getElementById('input-prix').addEventListener('input', () => {
+    const prix = document.getElementById('input-prix').value.trim()
+
+    if (!regexPrix.test(prix)) {
+        document.getElementById('err-prix').textContent = "Le prix doit être un nombre positif."
+        document.getElementById('err-prix').classList.remove('hidden')
+    } else {
+        document.getElementById('err-prix').classList.add('hidden')
+    }
+})
+
+document.getElementById('input-image').addEventListener('input', () => {
+    const image = document.getElementById('input-image').value.trim()
+
+    if (image !== "" && !regexImage.test(image)) {
+        document.getElementById('err-image').textContent = "URL de l'image invalide."
+        document.getElementById('err-image').classList.remove('hidden')
+    } else {
+        document.getElementById('err-image').classList.add('hidden')
+    }
+})

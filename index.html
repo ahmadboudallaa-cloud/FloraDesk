@@ -41,7 +41,6 @@
     >
       <div
         id="live-status-banner"
-        aria-live="polite"
         class="fixed bottom-5 right-5 z-40 flex flex-col gap-2 max-w-sm pointer-events-none"
       ></div>
 
@@ -69,7 +68,6 @@
             <span
               id="kpi-critical-badge"
               class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold text-[var(--color-text)] border border-[var(--color-primary)]"
-              aria-live="polite"
             >
               <span id="kpi-critical-text" class="text-[var(--color-primary)]"
                 >0 stock critique</span
@@ -87,7 +85,6 @@
                 >
                 <span
                   class="w-7 h-7 rounded-md bg-leafbrand-tint text-leafbrand-ink border border-leafbrand-border flex items-center justify-center"
-                  aria-hidden="true"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -109,7 +106,6 @@
                 <p
                   id="kpi-references"
                   class="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--color-primary)]"
-                  aria-live="polite"
                 >
                   0
                 </p>
@@ -128,7 +124,6 @@
                 >
                 <span
                   class="w-7 h-7 rounded-md bg-[var(--color-background)] text-[var(--color-text)] border border-[var(--color-text)] flex items-center justify-center"
-                  aria-hidden="true"
                 >
                   <svg
                     class="w-4 h-4"
@@ -151,7 +146,6 @@
                 <p
                   id="kpi-total-qty"
                   class="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--color-primary)]"
-                  aria-live="polite"
                 >
                   0
                 </p>
@@ -170,7 +164,6 @@
                 >
                 <span
                   class="w-7 h-7 rounded-md bg-leafbrand-tint text-leafbrand-ink border border-leafbrand-border flex items-center justify-center font-mono text-[11px] font-bold"
-                  aria-hidden="true"
                   id="Valeur-Total"
                 >
                   DH
@@ -180,7 +173,6 @@
                 <p
                   id="kpi-total-value"
                   class="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--color-primary)]"
-                  aria-live="polite"
                 >
                   0 DH
                 </p>
@@ -192,7 +184,7 @@
           </div>
 
           <div
-            class="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569]"
+            class="pt-3 border-t border-[var(--color-background)] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--color-text)]"
           >
             <span
               >Alerte automatique si quantité
@@ -207,12 +199,11 @@
           aria-label="Météo et conseil d'arrosage"
           class="lg:col-span-5 bg-white border border-[var(--color-secondary)] rounded-xl p-5 sm:p-6 flex flex-col justify-between"
         >
-          <div class="space-y-3 pb-4 border-b border-[#E2E8F0]">
+          <div class="space-y-3 pb-4 border-b border-[var(--color-background)]">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span
                   class="w-7 h-7 rounded-lg bg-skybrand-tint text-skybrand-ink border border-skybrand-border flex items-center justify-center"
-                  aria-hidden="true"
                 >
                   <svg
                     class="w-4 h-4"
@@ -273,7 +264,6 @@
 
             <div
               class="flex flex-wrap items-center gap-1.5"
-              role="group"
               aria-label="Sélection rapide d'une ville"
             >
               <button
@@ -286,28 +276,28 @@
               <button
                 type="button"
                 data-city="Agadir"
-                class="city-btn px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                class="city-btn px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[#0F172A]"
               >
                 Agadir
               </button>
               <button
                 type="button"
                 data-city="Rabat"
-                class="city-btn px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                class="city-btn px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[#0F172A]"
               >
                 Rabat
               </button>
               <button
                 type="button"
                 data-city="Safi"
-                class="city-btn px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                class="city-btn px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[#0F172A]"
               >
                 Safi
               </button>
               <button
                 type="button"
                 data-city="Berkane"
-                class="city-btn px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                class="city-btn px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border-[var(--color-text)] hover:bg-[var(--color-text)] hover:text-[#0F172A]"
               >
                 Berkane
               </button>
@@ -337,8 +327,6 @@
             <div
               id="weather-loader"
               class="hidden py-6 flex flex-col items-center justify-center gap-2 text-xs font-medium text-[var(--color-text)]"
-              role="status"
-              aria-live="polite"
             >
               <div class="relative w-5 h-5 flex items-center justify-center">
                 <div
@@ -359,7 +347,6 @@
             <div
               id="weather-error"
               class="hidden p-3.5 rounded-xl bg-sunbrand-tint border border-sunbrand-border text-sunbrand-ink"
-              role="alert"
             >
               <div class="flex items-start gap-2.5">
                 <svg
@@ -412,14 +399,15 @@
                 </div>
 
                 <div
-                  class="px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]"
+                  class="px-2.5 py-1.5 rounded-lg bg-[var(--color-background)] border border-[var(--color-background)]"
                 >
-                  <span class="block text-[10px] text-[#64748B] uppercase"
+                  <span
+                    class="block text-[10px] text-[var(--color-text)] uppercase"
                     >Vent</span
                   >
                   <span
                     id="weather-wind"
-                    class="text-xs font-semibold text-[#0F172A]"
+                    class="text-xs font-semibold text-[var(--color-text)]"
                     >-- km/h</span
                   >
                 </div>
@@ -493,12 +481,10 @@
             <button
               type="button"
               id="toggle-critical-filter"
-              aria-pressed="false"
               class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer bg-[#F8FAFC] hover:bg-[#F1F5F9] text-[#0F172A] border-[#E2E8F0]"
             >
               <span
                 class="w-2 h-2 rounded-full bg-sunbrand border border-sunbrand-border"
-                aria-hidden="true"
               ></span>
               <span>Stock critique (&le; 5)</span>
             </button>
@@ -506,7 +492,7 @@
             <div class="flex items-center gap-2 flex-1 sm:flex-initial">
               <label
                 for="sort-select"
-                class="text-xs font-medium text-[#475569] whitespace-nowrap"
+                class="text-xs font-medium text-[var(--color-text)] whitespace-nowrap"
                 >Trier par</label
               >
               <select
@@ -525,18 +511,15 @@
         </div>
 
         <div
-          class="pt-3.5 border-t border-[#E2E8F0] flex items-center justify-between gap-4 overflow-x-auto no-scrollbar"
+          class="pt-3.5 border-t border-[var(--color-background)] flex items-center justify-between gap-4 overflow-x-auto no-scrollbar"
         >
           <div
             id="category-tabs"
-            role="tablist"
             aria-label="Filtrer par catégorie"
             class="flex items-center gap-1.5"
           >
             <button
               type="button"
-              role="tab"
-              aria-selected="true"
               data-category="Toutes"
               class="category-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border border-[var(--color-accent)]"
             >
@@ -544,8 +527,6 @@
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected="false"
               data-category="Plante d'intérieur"
               class="category-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] border border-[#E2E8F0]"
             >
@@ -553,8 +534,6 @@
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected="false"
               data-category="Aromatique"
               class="category-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] border border-[#E2E8F0]"
             >
@@ -562,8 +541,6 @@
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected="false"
               data-category="Arbre fruitier"
               class="category-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] border border-[#E2E8F0]"
             >
@@ -571,8 +548,6 @@
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected="false"
               data-category="Succulente"
               class="category-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] border border-[#E2E8F0]"
             >
@@ -583,7 +558,6 @@
           <span
             id="visible-count"
             class="text-xs font-mono text-[#475569] whitespace-nowrap"
-            aria-live="polite"
           >
             0 résultat
           </span>
@@ -634,7 +608,6 @@
         >
           <div
             class="w-11 h-11 rounded-xl bg-leafbrand-tint text-leafbrand-ink border border-leafbrand-border flex items-center justify-center mx-auto mb-3.5"
-            aria-hidden="true"
           >
             <svg
               class="w-5 h-5"
@@ -683,9 +656,6 @@
 
     <div
       id="plant-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="plant-modal-title"
       class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4"
     >
       <div
@@ -725,7 +695,7 @@
           </button>
         </div>
 
-        <form id="plant-form"  class="p-6 space-y-4">
+        <form id="plant-form" class="p-6 space-y-4">
           <input type="hidden" id="plant-edit-id" />
 
           <div>
@@ -733,20 +703,17 @@
               for="input-nom"
               class="block text-xs font-semibold text-[#0F172A] mb-1.5"
             >
-              Nom <span class="text-[#B45309]" aria-hidden="true">*</span>
+              Nom <span class="text-[var(--color-danger)] ">*</span>
             </label>
             <input
               type="text"
               id="input-nom"
-              required
               placeholder="Ex. Menthe verte"
-              aria-describedby="err-nom"
               class="w-full px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:border-[#0284C7]"
             />
             <p
               id="err-nom"
-              class="hidden text-xs text-[#92400E] font-medium mt-1"
-              role="alert"
+              class="hidden text-xs text-[var(--color-danger)] font-medium mt-1"
             ></p>
           </div>
 
@@ -762,13 +729,11 @@
               type="text"
               id="input-scientifique"
               placeholder="Ex. Mentha spicata"
-              aria-describedby="err-scientifique"
-              class="w-full px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-sm italic text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:border-[#0284C7]"
+              class="w-full px-3.5 py-2 rounded-lg bg-[var(--color-background)] border border-[var(--color-background)] text-sm italic text-[#0F172A] placeholder-[var(--color-text)] focus:bg-white focus:border-[var(--color-accent)]"
             />
             <p
               id="err-scientifique"
-              class="hidden text-xs text-[#92400E] font-medium mt-1"
-              role="alert"
+              class="hidden text-xs text-[var(--color-danger)] font-medium mt-1"
             ></p>
           </div>
 
@@ -814,21 +779,17 @@
                 class="block text-xs font-semibold text-[#0F172A] mb-1.5"
               >
                 Quantité
-                <span class="text-[#B45309]" aria-hidden="true">*</span>
+                <span class="text-[var(--color-danger)]">*</span>
               </label>
               <input
-                type="text"
-                inputmode="numeric"
+                type="number"
                 id="input-quantite"
-                required
                 placeholder="Ex. 8"
-                aria-describedby="err-quantite"
                 class="w-full px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:border-[#0284C7]"
               />
               <p
                 id="err-quantite"
-                class="hidden text-xs text-[#92400E] font-medium mt-1"
-                role="alert"
+                class="hidden text-xs text-[var(--color-danger)] font-medium mt-1"
               ></p>
             </div>
 
@@ -838,21 +799,18 @@
                 class="block text-xs font-semibold text-[#0F172A] mb-1.5"
               >
                 Prix unitaire (DH)
-                <span class="text-[#B45309]" aria-hidden="true">*</span>
+                <span class="text-[var(--color-danger)]">*</span>
               </label>
               <input
-                type="text"
-                inputmode="decimal"
+                type="number"
                 id="input-prix"
-                required
                 placeholder="Ex. 15"
-                aria-describedby="err-prix"
-                class="w-full px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:border-[#0284C7]"
+                class="w-full px-3.5 py-2 rounded-lg bg-[var(--color-background)] border border-[var(--color-background)] font-mono text-sm text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:border-[var(--color-accent)]"
               />
               <p
                 id="err-prix"
-                class="hidden text-xs text-[#92400E] font-medium mt-1"
-                role="alert"
+                 class="hidden text-xs text-[var(--color-danger)] font-medium mt-1"
+
               ></p>
             </div>
           </div>
@@ -863,36 +821,34 @@
               class="block text-xs font-semibold text-[#0F172A] mb-1.5"
             >
               URL image
-              <span class="font-normal text-[#64748B]">(optionnelle)</span>
+              <span class="font-normal text-[var(--color-text)]">(optionnelle)</span>
             </label>
             <input
               type="url"
               id="input-image"
               placeholder="https://exemple.com/plante.jpg"
-              aria-describedby="err-image"
-              class="w-full px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-xs text-[#0F172A] placeholder-[#64748B] focus:bg-white focus:border-[#0284C7]"
+              class="w-full px-3.5 py-2 rounded-lg bg-[var(--color-background)] border border-[var(--color-background)] font-mono text-xs text-[#0F172A] placeholder-[var(--color-text)] focus:bg-white focus:border-[var(--color-accent)]"
             />
             <p
               id="err-image"
-              class="hidden text-xs text-[#92400E] font-medium mt-1"
-              role="alert"
+              class="hidden text-xs text-[var(--color-danger)] font-medium mt-1"
             ></p>
           </div>
 
           <div
-            class="pt-4 border-t border-[#E2E8F0] flex items-center justify-end gap-2.5"
+            class="pt-4 border-t border-[var(--color-background)] flex items-center justify-end gap-2.5"
           >
             <button
               type="button"
               id="btn-cancel-plant-modal"
-              class="px-4 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-[#F1F5F9] text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] transition-colors cursor-pointer"
+              class="px-4 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-[var(--color-background)] text-[var(--color-text)] hover:text-[#0F172A] border border-[var(--color-background)] transition-colors cursor-pointer"
             >
               Annuler
             </button>
             <button
               type="button"
               id="btn-submit-plant"
-              class="px-4 py-2 rounded-lg text-xs font-semibold bg-leafbrand hover:bg-[#89B430] text-leafbrand-ink border border-leafbrand-border transition-colors cursor-pointer"
+              class="px-4 py-2 rounded-lg text-xs font-semibold bg-leafbrand hover:bg-[var(--color-primary)] text-leafbrand-ink border border-leafbrand-border transition-colors cursor-pointer"
             >
               Enregistrer
             </button>
@@ -900,8 +856,6 @@
         </form>
       </div>
     </div>
-
-   
 
     <script type="module" src="/src/js/main.js"></script>
   </body>
