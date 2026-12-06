@@ -355,13 +355,31 @@ await new Promise(resolve => setTimeout(resolve, 1000));
     document.getElementById('weather-data').classList.remove('hidden')
   }
 }
+function calculerTotal() {
 
+    const totalQuantite = plants.reduce((acc, e) => {
+        return acc + Number(e.quantity)
+    }, 0)
+
+    document.getElementById('kpi-total-qty').textContent = totalQuantite
+
+
+    const totalValeur = plants.reduce((acc, e) => {
+        return acc + (Number(e.quantity) * Number(e.price))
+    }, 0)
+
+    document.getElementById('kpi-total-value').textContent = totalValeur + ' DH'
+
+
+    document.getElementById('kpi-references').textContent = plants.length
+     document.getElementById('visible-count').textContent = `${plants.length} résultat`
+}
 async function afficherTotal() {
   try {
     const reponse = await fetch("/data/plants.json");
     const data = await reponse.json();
     plants = data.plants;
-
+calculerTotal()
     const valaurStock = plants.reduce((acc, plant) => {
       return acc + plant.quantity * plant.price;
     }, 0);
@@ -421,7 +439,7 @@ function ajouterPlant() {
     nouvellePlante.price,
     nouvellePlante.quantity,
   );
-
+calculerTotal()
   document.getElementById("plant-modal").classList.add("hidden");
   document.getElementById("plant-form").reset();
 }
