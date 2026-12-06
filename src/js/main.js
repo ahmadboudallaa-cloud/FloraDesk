@@ -184,7 +184,7 @@ function carteLoading(){
 function creerCarte(id, image, name, categ, expo, scienName, price, quant) {
   const article = document.createElement("article");
   article.className =
-    "carte-plant group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-[#97C33A] hover:shadow-md";
+    "carte-plant group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md";
   article.dataset.id = id;
   const divImg = document.createElement("div");
   divImg.className =
@@ -192,7 +192,7 @@ function creerCarte(id, image, name, categ, expo, scienName, price, quant) {
 
   const img = document.createElement("img");
   img.className =
-    "h-full w-full object-cover transition duration-300 group-hover:scale-105";
+    "h-full w-full object-cover transition duration-300 ";
   img.src = image;
   img.alt = name;
   img.id = `image-${id}`;
@@ -203,12 +203,12 @@ function creerCarte(id, image, name, categ, expo, scienName, price, quant) {
   divFils1.className = "flex flex-wrap gap-1.5";
   const category = document.createElement("span");
   category.className =
-    "rounded-full bg-[#97C33A]/25 px-2.5 py-0.5 text-xs font-semibold text-[#1E3A0A]";
+    "rounded-full bg-[--color-primary]/25 px-2.5 py-0.5 text-xs font-semibold text-[var(--color-text)]";
   category.textContent = categ;
   category.id = `category-${id}`;
   const exposition = document.createElement("span");
   exposition.className =
-    "rounded-full bg-[#56BCEB]/25 px-2.5 py-0.5 text-xs font-semibold text-sky-950";
+    "rounded-full bg-[var(--color-accent)]/25 px-2.5 py-0.5 text-xs font-semibold ";
   exposition.textContent = expo;
   exposition.id = `exposition-${id}`;
 
@@ -227,7 +227,7 @@ function creerCarte(id, image, name, categ, expo, scienName, price, quant) {
 
   const divFils3 = document.createElement("div");
   divFils3.className =
-    "mt-auto flex items-center justify-between border-t border-slate-100 pt-3 tabular-nums";
+    "mt-auto flex items-center justify-between border-t border-slate-100 pt-3 ";
   const prix = document.createElement("span");
   prix.className = "text-base font-bold text-slate-900";
   prix.textContent = `${price} DH `;
@@ -328,9 +328,11 @@ calculerTotal();
 }
 
 async function affichageMeteo(ville) {
+  document.getElementById("weather-error").classList.add("hidden");
+
   meteoLoading() 
   try {
-     const geoCode = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1`;
+     const geoCode = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&countryCode=MA`;
 await new Promise(resolve => setTimeout(resolve, 1000));
     const dataGeo = await axios.get(geoCode);
     const [langLat] = dataGeo.data.results;
@@ -352,13 +354,18 @@ await new Promise(resolve => setTimeout(resolve, 1000));
       WEATHER_CODES[infoMeteo.weather_code].icon;
     document.getElementById("weather-advice-text").textContent =
       WEATHER_CODES[infoMeteo.weather_code].conseilArrosage;
-  } catch (error) {
-    document.getElementById("weather-error").classList.remove("hidden");
-    document.getElementById("weather-data").classList.add("hidden");
-  }finally{
-    document.getElementById('weather-loader').classList.add('hidden')
-    document.getElementById('weather-data').classList.remove('hidden')
-  }
+    document.getElementById("weather-data").classList.remove("hidden");
+
+
+    } catch (error) {
+        document.getElementById("weather-error").classList.remove("hidden");
+        document.getElementById("weather-data").classList.add("hidden");
+
+        console.log(error);
+
+    } finally {
+        document.getElementById("weather-loader").classList.add("hidden");
+    }
 }
 function calculerTotal() {
 
@@ -372,10 +379,10 @@ function calculerTotal() {
     const totalValeur = plants.reduce((acc, e) => {
         return acc + (Number(e.quantity) * Number(e.price))
     }, 0)
+const critique = plants.filter(e => e.quantity <= 5)
+    document.getElementById('kpi-total-value').textContent = `${totalValeur} DH`
 
-    document.getElementById('kpi-total-value').textContent = totalValeur + ' DH'
-
-
+document.getElementById('kpi-critical-text').textContent = `${critique.length} Stock Critique`
     document.getElementById('kpi-references').textContent = plants.length
      document.getElementById('visible-count').textContent = `${plants.length} résultat`
 }
