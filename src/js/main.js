@@ -59,9 +59,11 @@ function validerFormulaire() {
     } else {
         document.getElementById('err-image').classList.add('hidden')
     }
+    
 
     return formulaireValide
 }
+
 
 function rechercherPlant() {
 
@@ -280,6 +282,8 @@ async function afficherCarte() {
     document.getElementById("empty-state").classList.add("hidden");
     const data = await reponse.json();
     let plantes = data.plants.slice(0, 15);
+    plants = data.plants;
+calculerTotal();
     plantes.forEach((e) => {
       let id = e.id;
       let image = e.image;
@@ -296,8 +300,9 @@ async function afficherCarte() {
 
     document.getElementById("btn-tous").addEventListener("click", () => {
       cartes.textContent = "";
-      plantes = data.plants;
-      plantes.forEach((e) => {
+      plants = data.plants;
+      calculerTotal()
+      plants.forEach((e) => {
         let id = e.id;
         let image = e.image;
         let name = e.name;
@@ -308,7 +313,7 @@ async function afficherCarte() {
         let quant = e.quantity;
 
         creerCarte(id, image, name, categ, expo, scienName, price, quant);
-            document.getElementById('visible-count').textContent = `${plantes.length} résultat`
+            document.getElementById('visible-count').textContent = `${plants.length} résultat`
 
       });
       document.getElementById("btn-voir-tous").classList.add("hidden");
@@ -374,36 +379,7 @@ function calculerTotal() {
     document.getElementById('kpi-references').textContent = plants.length
      document.getElementById('visible-count').textContent = `${plants.length} résultat`
 }
-async function afficherTotal() {
-  try {
-    const reponse = await fetch("/data/plants.json");
-    const data = await reponse.json();
-    plants = data.plants;
-calculerTotal()
-    const valaurStock = plants.reduce((acc, plant) => {
-      return acc + plant.quantity * plant.price;
-    }, 0);
-    document.getElementById("kpi-total-value").textContent =
-      `${valaurStock} DH`;
 
-    const quantiteTotal = plants.reduce((acc, plant) => {
-      return acc + plant.quantity;
-    }, 0);
-    document.getElementById("kpi-total-qty").textContent = quantiteTotal;
-
-    const nbrReference = plants.length;
-    document.getElementById("kpi-references").textContent = nbrReference;
-
-    const critique = plants.filter((e) => {
-      return e.quantity <= 5;
-    }).length;
-    document.getElementById("kpi-critical-text").textContent =
-      `${critique} stock critique`;
-  } catch (error) {
-    document.getElementById("kpi-total-qty").textContent = "aucun";
-    document.getElementById("kpi-total-qty").textContent = "aucun";
-  }
-}
 
 function ajouterPlant() {
   if(!validerFormulaire()) return
@@ -484,14 +460,13 @@ cartes.addEventListener("click", (e) => {
 });
 
 function enregitrerModif() {
+  if (!validerFormulaire()) return
   const plant = plants.find((e) => e.id == idModifier);
 
   if (!plant) return;
 
   plant.name = document.getElementById("input-nom").value.trim();
-  plant.scientificName = document
-    .getElementById("input-scientifique")
-    .value.trim();
+  plant.scientificName = document.getElementById("input-scientifique").value.trim();
   plant.category = document.getElementById("input-categorie").value.trim();
   plant.exposition = document.getElementById("input-exposition").value.trim();
   plant.quantity = Number(document.getElementById("input-quantite").value);
@@ -537,9 +512,10 @@ function enregitrerModif() {
   document.getElementById("plant-form").reset();
 
   idModifier = null;
+  calculerTotal()
 }
 
-afficherTotal();
+
 afficherCarte();
 function resetBoutonsVille() {
   btnVille.forEach((btn) => {
@@ -588,6 +564,7 @@ const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?")
   plants = plants.filter((plant) => plant.id != id);
 
   cartes.querySelector(`[data-id="${id}"]`).remove();
+  calculerTotal()
 }
 
 cartes.addEventListener("click", (e) => {
@@ -661,3 +638,59 @@ function trierPlants() {
         )
     })
 }
+
+
+document.getElementById('input-nom').addEventListener('input', () => {
+    const nom = document.getElementById('input-nom').value.trim()
+
+    if (!regexNom.test(nom)) {
+        document.getElementById('err-nom').textContent = "Le nom doit contenir entre 2 et 50 caractères."
+        document.getElementById('err-nom').classList.remove('hidden')
+    } else {
+        document.getElementById('err-nom').classList.add('hidden')
+    }
+})
+
+document.getElementById('input-scientifique').addEventListener('input', () => {
+    const scientifique = document.getElementById('input-scientifique').value.trim()
+
+    if (scientifique !== "" && !regexScientifique.test(scientifique)) {
+        document.getElementById('err-scientifique').textContent = "Nom scientifique invalide."
+        document.getElementById('err-scientifique').classList.remove('hidden')
+    } else {
+        document.getElementById('err-scientifique').classList.add('hidden')
+    }
+})
+
+document.getElementById('input-quantite').addEventListener('input', () => {
+    const quantite = document.getElementById('input-quantite').value.trim()
+
+    if (!regexQuantite.test(quantite)) {
+        document.getElementById('err-quantite').textContent = "La quantité doit être un nombre entier positif."
+        document.getElementById('err-quantite').classList.remove('hidden')
+    } else {
+        document.getElementById('err-quantite').classList.add('hidden')
+    }
+})
+
+document.getElementById('input-prix').addEventListener('input', () => {
+    const prix = document.getElementById('input-prix').value.trim()
+
+    if (!regexPrix.test(prix)) {
+        document.getElementById('err-prix').textContent = "Le prix doit être un nombre positif."
+        document.getElementById('err-prix').classList.remove('hidden')
+    } else {
+        document.getElementById('err-prix').classList.add('hidden')
+    }
+})
+
+document.getElementById('input-image').addEventListener('input', () => {
+    const image = document.getElementById('input-image').value.trim()
+
+    if (image !== "" && !regexImage.test(image)) {
+        document.getElementById('err-image').textContent = "URL de l'image invalide."
+        document.getElementById('err-image').classList.remove('hidden')
+    } else {
+        document.getElementById('err-image').classList.add('hidden')
+    }
+})
