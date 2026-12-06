@@ -106,11 +106,18 @@ result.forEach(e => {
             e.price,
             e.quantity
         )
+        resetBoutonsCtegory()
+
+        btn.className = "category-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border border-[var(--color-accent)]"
+
 })
  }else{
    result = plants.filter(e => {
   return e.category === btn.dataset.category 
 })
+resetBoutonsCtegory()
+btn.className = "category-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--color-background)] text-[var(--color-text)] border border-[var(--color-accent)]"
+
 cartes.textContent = ""
 result.forEach(e => {
    creerCarte(
@@ -522,6 +529,11 @@ function resetBoutonsVille() {
       "city-btn px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-[#F1F5F9] hover:text-[#0F172A]";
   });
 }
+function resetBoutonsCtegory() {
+  btnCategory.forEach((btn) => {
+    btn.className = "category-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] border border-[#E2E8F0]";
+  });
+}
 
 document.getElementById("btn-open-add").addEventListener("click", () => {
   document.getElementById("plant-modal").classList.remove("hidden");
@@ -580,51 +592,54 @@ document.getElementById('plant-modal').classList.add('hidden')
 })
 document.getElementById('search-input').addEventListener('input', rechercherPlant)
 document.getElementById('toggle-critical-filter').addEventListener('click',afficheCritique)
-// document.getElementById('sort-select').addEventListener('change', trierPlants)
-// function trierPlants(resultat) {
 
-//     const choix = document.getElementById('sort-select').value
+document.getElementById('sort-select').addEventListener('change', trierPlants)
 
-//     let resultat = [...plants]
+function trierPlants() {
 
-//     switch (choix) {
+    const choix = document.getElementById('sort-select').value
 
-//         case "name-asc":
-//             resultat.sort((a, b) => a.name.localeCompare(b.name))
-//             break
+    let resultat = [...plants]
 
-//         case "name-desc":
-//             resultat.sort((a, b) => b.name.localeCompare(a.name))
-//             break
+    switch (choix) {
 
-//         case "price-asc":
-//             resultat.sort((a, b) => a.price - b.price)
-//             break
+        case "name-asc":
+            resultat.sort((a, b) => a.name.localeCompare(b.name))
+            break
 
-//         case "price-desc":
-//             resultat.sort((a, b) => b.price - a.price)
-//             break
+        case "name-desc":
+            resultat.sort((a, b) => b.name.localeCompare(a.name))
+            break
 
-//         case "qty-asc":
-//             resultat.sort((a, b) => a.quantity - b.quantity)
-//             break
-//              case "qty-desc":
-//             resultat.sort((a, b) => b.quantity - a.quantity)
-//             break
-//     }
+        case "price-asc":
+            resultat.sort((a, b) => a.price - b.price)
+            break
 
-//     cartes.textContent = ""
+        case "price-desc":
+            resultat.sort((a, b) => b.price - a.price)
+            break
 
-//     resultat.forEach(e => {
-//         creerCarte(
-//             e.id,
-//             e.image,
-//             e.name,
-//             e.category,
-//             e.exposition,
-//             e.scientificName,
-//             e.price,
-//             e.quantity
-//         )
-//     })
-// }
+        case "qty-asc":
+            resultat.sort((a, b) => a.quantity - b.quantity)
+            break
+
+        case "qty-desc":
+            resultat.sort((a, b) => b.quantity - a.quantity)
+            break
+    }
+
+    cartes.textContent = ""
+
+    resultat.forEach(e => {
+        creerCarte(
+            e.id,
+            e.image,
+            e.name,
+            e.category,
+            e.exposition,
+            e.scientificName,
+            e.price,
+            e.quantity
+        )
+    })
+}
