@@ -8,6 +8,8 @@ const regexScientifique = /^[A-Za-zÀ-ÿ\s.]{2,80}$/
 const regexQuantite = /^\d+$/
 const regexPrix = /^\d+(\.\d{1,2})?$/
 const regexImage = /^https?:\/\/.+/
+let idModifier = null;
+let plants = [];
 
 
 function validerFormulaire() {
@@ -65,16 +67,23 @@ function validerFormulaire() {
 }
 
 
-function rechercherPlant() {
+ function rechercherPlant() {
 
-    const recherche = document.getElementById('search-input').value.trim().toLowerCase()
+  
+     const recherche = document.getElementById('search-input').value.trim().toLowerCase()
 
     const resultat = plants.filter(e => {
         return e.name.toLowerCase().includes(recherche)
     })
 
     cartes.textContent = ""
+  if (resultat.length === 0) {
+        document.getElementById("empty-state").classList.remove("hidden")
+         document.getElementById("btn-tous").classList.add('hidden')
 
+    } else {
+        document.getElementById("empty-state").classList.add("hidden")
+    }
     resultat.forEach(e => {
         creerCarte(
             e.id,
@@ -88,6 +97,8 @@ function rechercherPlant() {
         )
     })
           document.getElementById('visible-count').textContent = `${resultat.length} résultat`
+   
+   
 
 }
 
@@ -148,6 +159,14 @@ function afficheCritique(){
     return e.quantity <= 5
   })
 cartes.textContent = ""
+
+ if (result.length === 0) {
+        document.getElementById("empty-state").classList.remove("hidden")
+         document.getElementById("btn-tous").classList.add('hidden')
+
+    } else {
+        document.getElementById("empty-state").classList.add("hidden")
+    }
    result.forEach(e => {
         creerCarte(
             e.id,
@@ -165,9 +184,7 @@ cartes.textContent = ""
 
 }
 
-let idModifier = null;
 
-let plants = [];
 
 
 function meteoLoading(){
@@ -229,8 +246,8 @@ function creerCarte(id, image, name, categ, expo, scienName, price, quant) {
   divFils3.className =
     "mt-auto flex items-center justify-between border-t border-slate-100 pt-3 ";
   const prix = document.createElement("span");
-  prix.className = "text-base font-bold text-slate-900";
-  prix.textContent = `${price} DH `;
+  prix.className = "prix-carte text-base font-bold text-slate-900";
+  prix.textContent = `${price} `;
   prix.id = `prix-${id}`;
 
   const quantity = document.createElement("span");
@@ -701,3 +718,5 @@ document.getElementById('input-image').addEventListener('input', () => {
         document.getElementById('err-image').classList.add('hidden')
     }
 })
+
+
